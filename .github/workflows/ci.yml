@@ -41,8 +41,19 @@ jobs:
         if: matrix.flutter == 'stable'
         run: dart format --output=none --set-exit-if-changed .
 
+      # Lints are enforced on the minimum supported Flutter. Newer Flutter
+      # (3.47+) reports importing package:flutter/material.dart and
+      # cupertino.dart as deprecated in favour of material_ui / cupertino_ui,
+      # which need Flutter 3.47+, so the package cannot migrate while it
+      # supports 3.32. On stable, infos are shown but only warnings and
+      # errors fail the job. Revisit when the minimum Flutter is raised.
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        run: |
+          if [ "${{ matrix.flutter }}" = "stable" ]; then
+            flutter analyze --no-fatal-infos
+          else
+            flutter analyze --fatal-infos
+          fi
 
       - name: Test with coverage
         run: |
@@ -129,7 +140,14 @@ jobs:
           flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
           cache: true
       - run: flutter pub get
+      # See the Analyze step of the checks job for why infos are not fatal
+      # on stable.
       - name: Analyze example
-        run: flutter analyze --fatal-infos
+        run: |
+          if [ "${{ matrix.flutter }}" = "stable" ]; then
+            flutter analyze --no-fatal-infos
+          else
+            flutter analyze --fatal-infos
+          fi
       - name: Test example (gallery + demo scripts in fake time)
         run: flutter test
