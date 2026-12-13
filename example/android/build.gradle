@@ -5,14 +5,18 @@ allprojects {
     }
 }
 
-rootProject.buildDir = '../build'
+// Android build output goes to example/build, as before. Uses
+// layout.buildDirectory because Project.buildDir is deprecated in Gradle 9.
+def newBuildDir = rootProject.layout.buildDirectory.dir("../../build").get()
+rootProject.layout.buildDirectory.value(newBuildDir)
+
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.layout.buildDirectory.value(newBuildDir.dir(project.name))
 }
 subprojects {
     project.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
-    delete rootProject.buildDir
+    delete rootProject.layout.buildDirectory
 }

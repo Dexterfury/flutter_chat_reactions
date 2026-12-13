@@ -41,8 +41,19 @@ jobs:
         if: matrix.flutter == 'stable'
         run: dart format --output=none --set-exit-if-changed .
 
+      # Lints are enforced on the minimum supported Flutter. Newer Flutter
+      # (3.47+) reports importing package:flutter/material.dart and
+      # cupertino.dart as deprecated in favour of material_ui / cupertino_ui,
+      # which need Flutter 3.47+, so the package cannot migrate while it
+      # supports 3.32. On stable, infos are shown but only warnings and
+      # errors fail the job. Revisit when the minimum Flutter is raised.
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        run: |
+          if [ "${{ matrix.flutter }}" = "stable" ]; then
+            flutter analyze --no-fatal-infos
+          else
+            flutter analyze --fatal-infos
+          fi
 
       - name: Test with coverage
         run: |
@@ -76,6 +87,11 @@ jobs:
         with:
           channel: stable
           cache: true
+      # pana converts the pubspec screenshots with the WebP tools, as pub.dev
+      # does. Without them it scores the screenshots 0/10 here even though
+      # pub.dev grants them, which leaves no room under the threshold.
+      - name: Install WebP tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
       - name: Run pana
         run: |
           dart pub global activate pana
@@ -129,7 +145,14 @@ jobs:
           flutter-version: ${{ matrix.flutter != 'stable' && matrix.flutter || '' }}
           cache: true
       - run: flutter pub get
+      # See the Analyze step of the checks job for why infos are not fatal
+      # on stable.
       - name: Analyze example
-        run: flutter analyze --fatal-infos
+        run: |
+          if [ "${{ matrix.flutter }}" = "stable" ]; then
+            flutter analyze --no-fatal-infos
+          else
+            flutter analyze --fatal-infos
+          fi
       - name: Test example (gallery + demo scripts in fake time)
         run: flutter test
