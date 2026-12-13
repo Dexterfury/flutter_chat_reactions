@@ -87,6 +87,11 @@ jobs:
         with:
           channel: stable
           cache: true
+      # pana converts the pubspec screenshots with the WebP tools, as pub.dev
+      # does. Without them it scores the screenshots 0/10 here even though
+      # pub.dev grants them, which leaves no room under the threshold.
+      - name: Install WebP tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webp
       - name: Run pana
         run: |
           dart pub global activate pana
