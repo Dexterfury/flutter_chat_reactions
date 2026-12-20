@@ -6,6 +6,7 @@
   "packages": {
     ".": {
       "release-type": "dart",
+      "release-as": "1.0.1",
       "package-name": "flutter_chat_reactions",
       "changelog-path": "CHANGELOG.md",
       "exclude-paths": ["example", "docs", "doc", "tool", ".github"],
