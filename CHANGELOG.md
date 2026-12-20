@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1] (2026-12-20)
+
+Maintenance release. No changes to the package's API or code; it still supports Flutter 3.32+ / Dart 3.8+.
+
+* The example app resolves and runs on Flutter 3.32 again, and its Android project builds with
+  current Flutter (Gradle 9.5, Android Gradle plugin 9.3.1, Kotlin 2.4.20, Java 17).
+* CI tests the package and the example on both Flutter 3.32 and the latest stable release.
+
 ## [1.0.0] (2026-09-28)
 
 A redesign for any chat app — see [MIGRATION.md](https://github.com/Dexterfury/flutter_chat_reactions/blob/main/MIGRATION.md) for upgrading from 0.2.x.

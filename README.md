@@ -31,7 +31,7 @@ or fully custom — for any chat app and any backend. Zero dependencies.
 
 ```yaml
 dependencies:
-  flutter_chat_reactions: ^1.0.0 # x-release-please-version
+  flutter_chat_reactions: ^1.0.1 # x-release-please-version
 ```
 
 Requires Flutter 3.32 or newer.
