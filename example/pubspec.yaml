@@ -34,8 +34,11 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.9
-  emoji_picker_flutter: ^4.5.4
+  # Lower bounds stay at the oldest release that supports the package's
+  # minimum Flutter (3.32 / Dart 3.8), so CI can test the example there too.
+  # pub picks the newest compatible release on each SDK (4.5.x on stable).
+  cupertino_icons: ^1.0.8
+  emoji_picker_flutter: ^4.4.0
   flutter_chat_reactions:
     path: ../
 
